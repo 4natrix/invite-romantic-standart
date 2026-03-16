@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+  <title>Айбек & Айгерим | Свадьба</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #523740;
+      background: #fff8fa;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 30px 20px;
+      background:
+        linear-gradient(rgba(84, 48, 60, 0.35), rgba(84, 48, 60, 0.45)),
+        url('https://images.unsplash.com/photo-1522673607200-164d1b3ce470?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,0.10), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 900px;
+      color: white;
+      animation: fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-pre {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: rgba(255,255,255,0.86);
+      margin-bottom: 18px;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.8rem;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: #ffd2df;
+      margin-bottom: 14px;
+    }
+
+    .hero-date {
+      font-size: 1rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.94);
+      margin-bottom: 26px;
+    }
+
+    .hero-text {
+      max-width: 640px;
+      margin: 0 auto 30px;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    .timer-section {
+      display: inline-block;
+      width: 100%;
+      max-width: 700px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 24px 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .timer-item {
+      background: rgba(255,255,255,0.10);
+      border-radius: 18px;
+      padding: 16px 10px;
+    }
+
+    .timer-number {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .timer-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .location-badge {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: white;
+      font-size: 0.9rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-alt {
+      background: #fff2f6;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-pre {
+      color: #c07d95;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: #5b3d47;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-text {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #7a5d68;
+      line-height: 1.8;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      background: white;
+      border: 1px solid #f1dbe2;
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 14px 34px rgba(175, 118, 140, 0.08);
+    }
+
+    .info-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff0f5;
+      color: #c9839e;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+    }
+
+    .info-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #5b3d47;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: #765b65;
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    .map-wrap {
+      margin-top: 26px;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid #f1dbe2;
+      box-shadow: 0 14px 34px rgba(175, 118, 140, 0.08);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      display: block;
+    }
+
+    .map-buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .map-btn,
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      transition: .2s ease;
+    }
+
+    .map-btn {
+      background: white;
+      color: #5a3d47;
+      border: 1px solid #edd3dd;
+    }
+
+    .map-btn:hover,
+    .contact-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-box {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #fff8fb, #fff1f6);
+      border: 1px solid #f1dbe2;
+      border-radius: 28px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(175, 118, 140, 0.08);
+    }
+
+    .contact-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: #5b3d47;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: #765b65;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, #c8849b, #ab667c);
+      color: white;
+      box-shadow: 0 12px 24px rgba(181, 116, 138, 0.22);
+    }
+
+    footer {
+      padding: 40px 20px 90px;
+      text-align: center;
+      color: #866671;
+      font-size: 0.95rem;
+    }
+
+    .footer-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #ba7891;
+      margin-bottom: 10px;
+    }
+
+    .music-player {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+    }
+
+    .music-btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #c8849b, #ab667c);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 24px rgba(181, 116, 138, 0.28);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    @media (max-width: 900px) {
+      .hero-names { font-size: 3.8rem; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .timer-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-names { font-size: 3rem; }
+      .hero-script { font-size: 2rem; }
+      .section { padding: 70px 0; }
+      .section-title { font-size: 2.4rem; }
+      .map-wrap iframe { height: 300px; }
+    }
+
+    @media (max-width: 520px) {
+      html { font-size: 14px; }
+      .hero-names { font-size: 2.5rem; }
+      .location-badge { width: 100%; justify-content: center; }
+      .music-player { left: 16px; right: 16px; }
+      .music-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-pre">Приглашение на свадьбу</div>
+      <h1 class="hero-names">Айбек & Айгерим</h1>
+      <div class="hero-script">Наша история любви</div>
+      <div class="hero-date">26 июня 2026</div>
+
+      <p class="hero-text">
+        С радостью приглашаем вас стать частью нашего самого нежного и счастливого дня.
+        Нам будет очень приятно разделить этот вечер вместе с вами.
+      </p>
+
+      <div class="timer-section">
+        <div class="timer-grid">
+          <div class="timer-item">
+            <div class="timer-number" id="days">00</div>
+            <div class="timer-label">Дней</div>
+          </div>
+          <div class="timer-item">
+            <div class="timer-number" id="hours">00</div>
+            <div class="timer-label">Часов</div>
+          </div>
+          <div class="timer-item">
+            <div class="timer-number" id="minutes">00</div>
+            <div class="timer-label">Минут</div>
+          </div>
+          <div class="timer-item">
+            <div class="timer-number" id="seconds">00</div>
+            <div class="timer-label">Секунд</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="location-badge">
+        <i class="fas fa-location-dot"></i>
+        Астана • ресторан «Дәстүрлік» • 18:00
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-pre">Основная информация</div>
+        <h2 class="section-title">Мы будем ждать вас</h2>
+        <p class="section-text">
+          Ниже вся важная информация о нашем торжестве, чтобы вам было удобно спланировать этот вечер вместе с нами.
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon"><i class="fas fa-calendar-heart"></i></div>
+          <h3>Дата и время</h3>
+          <p>
+            Пятница, 26 июня 2026 года<br>
+            Сбор гостей — 18:00<br>
+            Начало торжества — 18:30
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+          <h3>Место проведения</h3>
+          <p>
+            Ресторан «Дәстүрлік»<br>
+            г. Астана, пр. Тауелсиздик, 15
+          </p>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8b8c8d8e8f8a8b8c8d8e8f8a8b8c8d8e8f8a8b&source=constructor" loading="lazy"></iframe>
+      </div>
+
+      <div class="map-buttons">
+        <a href="https://yandex.kz/maps/163/astana/?ll=71.430%2C51.160&z=17" target="_blank" class="map-btn">
+          <i class="fas fa-map"></i> Яндекс
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Тауелсиздик+15+Астана" target="_blank" class="map-btn">
+          <i class="fab fa-google"></i> Google
+        </a>
+        <a href="https://2gis.kz/astana/geo/123456789" target="_blank" class="map-btn">
+          <i class="fas fa-location-arrow"></i> 2GIS
+        </a>
+      </div>
+
+      <div class="contact-box">
+        <h3>Подтвердите участие</h3>
+        <p>Пожалуйста, сообщите о вашем присутствии удобным для вас способом.</p>
+        <a href="tel:+77771234567" class="contact-btn">
+          <i class="fas fa-phone"></i>
+          Позвонить организатору
+        </a>
+        <p style="margin-top:16px; margin-bottom:0;">Айгуль • +7 (777) 123-45-67</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-names">Айбек & Айгерим</div>
+    <div>26 июня 2026 • С нетерпением ждём вас</div>
+  </footer>
+
+  <div class="music-player">
+    <button class="music-btn" id="musicToggle">
+      <i class="fas fa-music"></i>
+      <span>Музыка</span>
+    </button>
+    <audio id="bgMusic" loop preload="auto">
+      <source src="https://assets.mixkit.co/music/493/493.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const weddingDate = new Date('2026-06-26T18:00:00').getTime();
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        ['days', 'hours', 'minutes', 'seconds'].forEach(id => {
+          document.getElementById(id).textContent = '00';
+        });
+        return;
+      }
+
+      document.getElementById('days').textContent =
+        String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').textContent =
+        String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById('minutes').textContent =
+        String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById('seconds').textContent =
+        String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    const music = document.getElementById('bgMusic');
+    const toggleBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    toggleBtn.addEventListener('click', function () {
+      if (isPlaying) {
+        music.pause();
+        toggleBtn.innerHTML = '<i class="fas fa-music"></i><span>Музыка</span>';
+      } else {
+        music.play();
+        toggleBtn.innerHTML = '<i class="fas fa-pause"></i><span>Пауза</span>';
+      }
+      isPlaying = !isPlaying;
+    });
+  </script>
+</body>
+</html>
