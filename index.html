@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-  <title>Айбек & Айгерим | Свадьба</title>
+  <title id="pageTitle">Айбек & Айгерим | Свадьба</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -318,6 +318,54 @@
       box-shadow: 0 12px 24px rgba(181, 116, 138, 0.22);
     }
 
+    .wa-rsvp-box {
+      max-width: 420px;
+      margin: 22px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guest-name-input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid #e7c6d2;
+      background: #ffffff;
+      color: #523740;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .guest-name-input:focus {
+      border-color: #c07d95;
+    }
+
+    .wa-confirm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      background: #5b3d47;
+      color: #ffffff;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .wa-confirm-btn:hover {
+      transform: translateY(-2px);
+      background: #76515e;
+    }
+
     footer {
       padding: 40px 20px 90px;
       text-align: center;
@@ -379,14 +427,14 @@
   </style>
 </head>
 <body>
-  <section class="hero">
+  <section class="hero" id="heroSection">
     <div class="hero-content">
-      <div class="hero-pre">Приглашение на свадьбу</div>
-      <h1 class="hero-names">Айбек & Айгерим</h1>
-      <div class="hero-script">Наша история любви</div>
-      <div class="hero-date">26 июня 2026</div>
+      <div class="hero-pre" id="heroPre">Приглашение на свадьбу</div>
+      <h1 class="hero-names" id="heroNames">Айбек & Айгерим</h1>
+      <div class="hero-script" id="heroScript">Наша история любви</div>
+      <div class="hero-date" id="heroDate">27 июня 2027</div>
 
-      <p class="hero-text">
+      <p class="hero-text" id="heroText">
         С радостью приглашаем вас стать частью нашего самого нежного и счастливого дня.
         Нам будет очень приятно разделить этот вечер вместе с вами.
       </p>
@@ -412,19 +460,19 @@
         </div>
       </div>
 
-      <div class="location-badge">
+      <div class="location-badge" id="heroLocation">
         <i class="fas fa-location-dot"></i>
-        Астана • ресторан «Дәстүрлік» • 18:00
+        <span>Астана • ресторан «Дәстүрлік» • 18:00</span>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="infoSection">
     <div class="container">
       <div class="section-head">
-        <div class="section-pre">Основная информация</div>
-        <h2 class="section-title">Мы будем ждать вас</h2>
-        <p class="section-text">
+        <div class="section-pre" id="infoPre">КАК ДОБРАТЬСЯ И ПЛАН ВЕЧЕРА</div>
+        <h2 class="section-title" id="infoTitle">Мы будем ждать вас</h2>
+        <p class="section-text" id="infoText">
           Ниже вся важная информация о нашем торжестве, чтобы вам было удобно спланировать этот вечер вместе с нами.
         </p>
       </div>
@@ -432,9 +480,9 @@
       <div class="info-grid">
         <div class="info-card">
           <div class="info-icon"><i class="fas fa-calendar-heart"></i></div>
-          <h3>Дата и время</h3>
-          <p>
-            Пятница, 26 июня 2026 года<br>
+          <h3 id="dateCardTitle">Дата и время</h3>
+          <p id="dateCardText">
+            Воскресенье, 27 июня 2027 года<br>
             Сбор гостей — 18:00<br>
             Начало торжества — 18:30
           </p>
@@ -442,98 +490,316 @@
 
         <div class="info-card">
           <div class="info-icon"><i class="fas fa-location-dot"></i></div>
-          <h3>Место проведения</h3>
-          <p>
+          <h3 id="venueCardTitle">Место проведения</h3>
+          <p id="venueCardText">
             Ресторан «Дәстүрлік»<br>
             г. Астана, пр. Тауелсиздик, 15
           </p>
         </div>
       </div>
 
-      <div class="map-wrap">
-        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8b8c8d8e8f8a8b8c8d8e8f8a8b8c8d8e8f8a8b&source=constructor" loading="lazy"></iframe>
+      <div class="map-wrap" id="mapWrap">
+        <iframe id="mapIframe" src="" loading="lazy"></iframe>
       </div>
 
       <div class="map-buttons">
-        <a href="https://yandex.kz/maps/163/astana/?ll=71.430%2C51.160&z=17" target="_blank" class="map-btn">
+        <a id="btnYandex" href="#" target="_blank" rel="noopener noreferrer" class="map-btn">
           <i class="fas fa-map"></i> Яндекс
         </a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Тауелсиздик+15+Астана" target="_blank" class="map-btn">
+        <a id="btnGoogle" href="#" target="_blank" rel="noopener noreferrer" class="map-btn">
           <i class="fab fa-google"></i> Google
         </a>
-        <a href="https://2gis.kz/astana/geo/123456789" target="_blank" class="map-btn">
+        <a id="btn2gis" href="#" target="_blank" rel="noopener noreferrer" class="map-btn">
           <i class="fas fa-location-arrow"></i> 2GIS
         </a>
       </div>
 
-      <div class="contact-box">
-        <h3>Подтвердите участие</h3>
-        <p>Пожалуйста, сообщите о вашем присутствии удобным для вас способом.</p>
-        <a href="tel:+77771234567" class="contact-btn">
-          <i class="fas fa-phone"></i>
-          Позвонить организатору
+      <div class="contact-box" id="contactBox">
+        <h3 id="contactTitle">Подтвердите участие</h3>
+        <p id="contactDesc">Пожалуйста, сообщите о вашем присутствии удобным для вас способом.</p>
+        <a id="contactBtn" href="#" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          <i class="fab fa-whatsapp"></i>
+          <span id="contactBtnLabel">Написать организатору</span>
         </a>
-        <p style="margin-top:16px; margin-bottom:0;">Айгуль • +7 (777) 123-45-67</p>
+
+        <div class="wa-rsvp-box">
+          <input
+            type="text"
+            id="guestFullName"
+            class="guest-name-input"
+            placeholder="Фамилия и имя"
+            autocomplete="name"
+          >
+          <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="wa-confirm-btn">
+            <i class="fab fa-whatsapp"></i>
+            <span>Подтвердить в WhatsApp</span>
+          </a>
+        </div>
+
+        <p id="contactMeta" style="margin-top:16px; margin-bottom:0;">Айгуль • +7 (777) 123-45-67</p>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="footer-names">Айбек & Айгерим</div>
-    <div>26 июня 2026 • С нетерпением ждём вас</div>
+    <div class="footer-names" id="footerNames">Айбек & Айгерим</div>
+    <div id="footerDate">27 июня 2027 • С нетерпением ждём вас</div>
   </footer>
 
-  <div class="music-player">
-    <button class="music-btn" id="musicToggle">
+  <div class="music-player" id="musicPlayer">
+    <button class="music-btn" id="musicToggle" type="button">
       <i class="fas fa-music"></i>
       <span>Музыка</span>
     </button>
-    <audio id="bgMusic" loop preload="auto">
-      <source src="https://assets.mixkit.co/music/493/493.mp3" type="audio/mpeg">
+    <audio id="bgMusic" loop preload="none">
+      <source id="musicSource" src="" type="audio/mpeg">
     </audio>
   </div>
 
   <script>
-    const weddingDate = new Date('2026-06-26T18:00:00').getTime();
+    const EVENT_CONFIG = {
+      pageTitle: "Айбек & Айгерим | Свадьба",
+
+      hero: {
+        pre: "Приглашение на свадьбу",
+        names: "Айбек & Айгерим",
+        script: "Наша история любви",
+        dateText: "27 июня 2027",
+        text: "С радостью приглашаем вас стать частью нашего самого нежного и счастливого дня. Нам будет очень приятно разделить этот вечер вместе с вами.",
+        locationText: "Астана • ресторан «Дәстүрлік» • 18:00",
+        bgImage: "https://images.unsplash.com/photo-1522673607200-164d1b3ce470?auto=format&fit=crop&w=1400&q=80"
+      },
+
+      eventDateIso: "2027-06-27T18:00:00",
+
+      info: {
+        pre: "КАК ДОБРАТЬСЯ И ПЛАН ВЕЧЕРА",
+        title: "Мы будем ждать вас",
+        text: "Ниже вся важная информация о нашем торжестве, чтобы вам было удобно спланировать этот вечер вместе с нами.",
+        dateCardTitle: "Дата и время",
+        dateCardTextHtml: "Воскресенье, 27 июня 2027 года<br>Сбор гостей — 18:00<br>Начало торжества — 18:30",
+        venueCardTitle: "Место проведения",
+        venueCardTextHtml: "Ресторан «Дәстүрлік»<br>г. Астана, пр. Тауелсиздик, 15"
+      },
+
+      venue: {
+        mapEmbedUrl: "https://yandex.ru/map-widget/v1/?um=constructor%3A8b8c8d8e8f8a8b8c8d8e8f8a8b8c8d8e8f8a8b&source=constructor",
+        links: {
+          yandex: "https://yandex.kz/maps/163/astana/?ll=71.430%2C51.160&z=17",
+          google: "https://www.google.com/maps/search/?api=1&query=Тауелсиздик+15+Астана",
+          twoGis: "https://2gis.kz/astana/geo/123456789"
+        }
+      },
+
+      contact: {
+        title: "Подтвердите участие",
+        desc: "Пожалуйста, сообщите о вашем присутствии удобным для вас способом.",
+        waPhone: "77771234567",
+        metaText: "Айгуль • +7 (777) 123-45-67",
+        buttonText: "Написать организатору",
+        placeholderName: "Фамилия и имя",
+        waButtonText: "Подтвердить в WhatsApp",
+        messageWithName: "Здравствуйте! Я {name}, буду на свадьбе 27 июня 2027.",
+        messageWithoutName: "Здравствуйте! Буду на свадьбе 27 июня 2027."
+      },
+
+      footer: {
+        names: "Айбек & Айгерим",
+        dateText: "27 июня 2027 • С нетерпением ждём вас"
+      },
+
+      music: {
+        enabled: true,
+        url: "https://assets.mixkit.co/music/493/493.mp3"
+      }
+    };
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.textContent = val;
+    }
+
+    function setHtml(id, val) {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.innerHTML = val;
+    }
+
+    function buildWhatsAppUrl() {
+      const { contact } = EVENT_CONFIG;
+      const rawDigits = String(contact?.waPhone || "").replace(/\D/g, "");
+      if (!rawDigits) return "#";
+
+      const inputEl = document.getElementById("guestFullName");
+      const guestName = inputEl ? inputEl.value.trim() : "";
+
+      const template = guestName
+        ? (contact?.messageWithName || "Здравствуйте! Я {name}, буду на свадьбе 27 июня 2027.")
+        : (contact?.messageWithoutName || "Здравствуйте! Буду на свадьбе 27 июня 2027.");
+
+      const finalText = template.replace("{name}", guestName);
+      return `https://wa.me/${rawDigits}?text=${encodeURIComponent(finalText)}`;
+    }
+
+    function syncWhatsAppLinks() {
+      const waUrl = buildWhatsAppUrl();
+      const contactBtn = document.getElementById("contactBtn");
+      const waConfirmBtn = document.getElementById("waConfirmBtn");
+
+      if (contactBtn) contactBtn.href = waUrl;
+      if (waConfirmBtn) waConfirmBtn.href = waUrl;
+    }
+
+    (function applyConfig() {
+      const { pageTitle, hero, info, venue, contact, footer, music } = EVENT_CONFIG;
+
+      if (pageTitle) document.title = pageTitle;
+
+      setText("heroPre", hero?.pre);
+      setText("heroNames", hero?.names);
+      setText("heroScript", hero?.script);
+      setText("heroDate", hero?.dateText);
+      setText("heroText", hero?.text);
+
+      const heroLocSpan = document.querySelector("#heroLocation span");
+      if (heroLocSpan && hero?.locationText) {
+        heroLocSpan.textContent = hero.locationText;
+      }
+
+      const heroSection = document.getElementById("heroSection");
+      if (heroSection && hero?.bgImage) {
+        heroSection.style.backgroundImage =
+          `linear-gradient(rgba(84, 48, 60, 0.35), rgba(84, 48, 60, 0.45)), url('${hero.bgImage}')`;
+      }
+
+      if (info) {
+        setText("infoPre", info.pre);
+        setText("infoTitle", info.title);
+        setText("infoText", info.text);
+        setText("dateCardTitle", info.dateCardTitle);
+        setHtml("dateCardText", info.dateCardTextHtml);
+        setText("venueCardTitle", info.venueCardTitle);
+        setHtml("venueCardText", info.venueCardTextHtml);
+      }
+
+      if (venue) {
+        const mapWrap = document.getElementById("mapWrap");
+        const mapIframe = document.getElementById("mapIframe");
+        if (mapWrap && mapIframe) {
+          if (venue.mapEmbedUrl) {
+            mapIframe.src = venue.mapEmbedUrl;
+            mapWrap.style.display = "";
+          } else {
+            mapWrap.style.display = "none";
+          }
+        }
+
+        const btnYandex = document.getElementById("btnYandex");
+        const btnGoogle = document.getElementById("btnGoogle");
+        const btn2gis = document.getElementById("btn2gis");
+        if (btnYandex && venue.links?.yandex) btnYandex.href = venue.links.yandex;
+        if (btnGoogle && venue.links?.google) btnGoogle.href = venue.links.google;
+        if (btn2gis && venue.links?.twoGis) btn2gis.href = venue.links.twoGis;
+      }
+
+      if (contact) {
+        setText("contactTitle", contact.title);
+        setText("contactDesc", contact.desc);
+        setText("contactBtnLabel", contact.buttonText);
+        setText("contactMeta", contact.metaText);
+
+        const inputEl = document.getElementById("guestFullName");
+        if (inputEl && contact.placeholderName) {
+          inputEl.placeholder = contact.placeholderName;
+        }
+
+        const waBtnSpan = document.querySelector("#waConfirmBtn span");
+        if (waBtnSpan && contact.waButtonText) {
+          waBtnSpan.textContent = contact.waButtonText;
+        }
+      }
+
+      syncWhatsAppLinks();
+
+      if (footer) {
+        setText("footerNames", footer.names);
+        setText("footerDate", footer.dateText);
+      }
+
+      const musicPlayer = document.getElementById("musicPlayer");
+      const musicSource = document.getElementById("musicSource");
+      const bgMusic = document.getElementById("bgMusic");
+      if (musicPlayer && bgMusic) {
+        if (!music?.enabled || !music?.url) {
+          musicPlayer.style.display = "none";
+        } else if (musicSource) {
+          musicSource.src = music.url;
+          bgMusic.load();
+        }
+      }
+    })();
+
+    const guestNameInput = document.getElementById("guestFullName");
+    const contactBtnEl = document.getElementById("contactBtn");
+    const waConfirmBtnEl = document.getElementById("waConfirmBtn");
+
+    if (guestNameInput) {
+      guestNameInput.addEventListener("input", syncWhatsAppLinks);
+    }
+    if (contactBtnEl) {
+      contactBtnEl.addEventListener("click", syncWhatsAppLinks);
+    }
+    if (waConfirmBtnEl) {
+      waConfirmBtnEl.addEventListener("click", syncWhatsAppLinks);
+    }
+
+    const weddingDate = new Date(EVENT_CONFIG.eventDateIso).getTime();
 
     function updateTimer() {
-      const now = new Date().getTime();
-      const distance = weddingDate - now;
+      const distance = weddingDate - Date.now();
 
-      if (distance <= 0) {
-        ['days', 'hours', 'minutes', 'seconds'].forEach(id => {
-          document.getElementById(id).textContent = '00';
+      if (Number.isNaN(weddingDate) || distance <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = "00";
         });
         return;
       }
 
-      document.getElementById('days').textContent =
-        String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
-      document.getElementById('hours').textContent =
-        String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-      document.getElementById('minutes').textContent =
-        String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-      document.getElementById('seconds').textContent =
-        String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+
+      if (daysEl) daysEl.textContent = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      if (hoursEl) hoursEl.textContent = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
+      if (minutesEl) minutesEl.textContent = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
+      if (secondsEl) secondsEl.textContent = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0");
     }
 
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    const music = document.getElementById('bgMusic');
-    const toggleBtn = document.getElementById('musicToggle');
+    const music = document.getElementById("bgMusic");
+    const toggleBtn = document.getElementById("musicToggle");
     let isPlaying = false;
 
-    toggleBtn.addEventListener('click', function () {
-      if (isPlaying) {
-        music.pause();
-        toggleBtn.innerHTML = '<i class="fas fa-music"></i><span>Музыка</span>';
-      } else {
-        music.play();
-        toggleBtn.innerHTML = '<i class="fas fa-pause"></i><span>Пауза</span>';
-      }
-      isPlaying = !isPlaying;
-    });
+    if (music && toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        if (isPlaying) {
+          music.pause();
+          toggleBtn.innerHTML = '<i class="fas fa-music"></i><span>Музыка</span>';
+          isPlaying = false;
+        } else {
+          music.play().then(() => {
+            toggleBtn.innerHTML = '<i class="fas fa-pause"></i><span>Пауза</span>';
+            isPlaying = true;
+          }).catch(() => {
+            toggleBtn.innerHTML = '<i class="fas fa-music"></i><span>Музыка</span>';
+            isPlaying = false;
+          });
+        }
+      });
+    }
   </script>
 </body>
 </html>
